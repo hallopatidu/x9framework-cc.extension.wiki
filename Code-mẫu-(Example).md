@@ -51,16 +51,16 @@ Override hàm onLoad mặc định của Cocos Creator hoặc sử dụng hàm s
 * Các lần sử dụng use(...) sau sẽ nhanh hơn vì được cached.
 * Hàm use chỉ tìm kiếm các component trong cùng node. Riêng với node được tạo từ prefab sẽ tìm kiếm toàn bộ node trong prefab.
 
-onLoad () {
-        this._super();
-        // khai bao cac thuoc tinh
-        // Có thể đặt tham chiếu, xong nhớ set 'this.comp2 = null' khi destroy hoặc onDestroy
-        // this.applyStateDeepComparing(true) // Set true khi muôn chặn toàn bộ các data giống nhau gửi đến component.
-        this.use('Comp3');
-        this.use('Comp1');
-        this.comp2 = this.use('Comp2');          // var newNode = cc.instantiate(this.popup);
+`onLoad () {`
+        `this._super();`
+        `// khai bao cac thuoc tinh`
+        `// Có thể đặt tham chiếu, xong nhớ set "this.comp2 = null" khi destroy hoặc onDestroy`
+        `// this.applyStateDeepComparing(true) // Set true khi muôn chặn toàn bộ các data giống nhau gửi đến component.`
+        `this.use("Comp3");`
+        `this.use("Comp1");`
+        `this.comp2 = this.use("Comp2");          // var newNode = cc.instantiate(this.popup);`
         
-        // Sử dụng với prefab
-        this.popupNode = cc.instantiate(this.popup);
-        this.popupComp = this.use('PopupComp', this.popupNode);
-},  
+        `// Sử dụng với prefab`
+        `this.popupNode = cc.instantiate(this.popup);`
+        `this.popupComp = this.use("PopupComp", this.popupNode);`
+`},  `
