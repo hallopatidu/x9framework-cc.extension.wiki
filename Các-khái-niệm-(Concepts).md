@@ -73,23 +73,21 @@ Khai báo code:
 
 `var X9Component= cc.Class({
     extends: cc.Component,
-    mixins: [ReduceStore, CodingStyle, SaveAndShareData],`
+    mixins: [ReduceStore, CodingStyle, SaveAndShareData],.......})`
 
-Auto Reduce Coding Style
+## Auto Reduce Coding Style
 Một dạng Coding Style, hỗ trợ viết default hàm reduce để phân loại các data flow gửi tới Component (đại diện là Class X9AutoReduceStyle). Các component sử dụng Auto Reduce Style sẽ được hỗ trợ các tính năng sau:
-Hỗ trợ viết lại hàm reduce phân loại các data flow. Chỉ cần khai báo danh sách các data theo danh sách các nhãn của các data khai báo trong allowCommandTypes().
+* Hỗ trợ viết lại hàm reduce phân loại các data flow. Chỉ cần khai báo danh sách các data theo danh sách các nhãn của các data khai báo trong allowCommandTypes().
 
-Hỗ trợ hàm cmd(...) cho cả Command lẫn Component. Sử dụng cmd trong component sẽ ko cần tạo mới Command Class để dispatch data vào dispatcher. Cho phép dán nhãn và đánh địa chỉ data gửi đi.
+* Hỗ trợ hàm cmd(...) cho cả Command lẫn Component. Sử dụng cmd trong component sẽ ko cần tạo mới Command Class để dispatch data vào dispatcher. Cho phép dán nhãn và đánh địa chỉ data gửi đi.
 
-[Deprecated] Hỗ trợ phân loại luồng dữ liệu có địa chỉ cụ thể với luồng dữ liệu gửi public. (override onPrivateCommand và onPublicCommand). Tính năng hỗ trợ các trường hợp chỉ muốn thay đổi data mà chưa cần update view. Ví dụ: view xử lý animation xong mới cập nhật từ State Data dữ liệu mới. Lúc đó sẽ gọi lại một lần nữa hàm onUpdateView().
+* Hỗ trợ phân tách luồng Cập nhật trạng thái state data (onUpdateState) và Cập nhật trạng thái hiển thi (onUpdateView) độc lập. Luôn theo thứ tự, cập nhật state data trước sau đó với đến cập nhật view.
 
-Hỗ trợ phân tách luồng Cập nhật trạng thái state data (onUpdateState) và Cập nhật trạng thái hiển thi (onUpdateView) độc lập. Luôn theo thứ tự, cập nhật state data trước sau đó với đến cập nhật view.
+* Hỗ trợ asynchronous cập nhật view của các x9 component tùy biến theo dữ liệu gửi đến (hàm sequence(...)). Xử lý trường hợp chuyển động lần lượt của các X9 Component.
 
-Hỗ trợ asynchronous cập nhật view của các x9 component tùy biến theo dữ liệu gửi đến (hàm sequence(...)). Xử lý trường hợp chuyển động lần lượt của các X9 Component.
+* Hỗ trợ gửi tập trung các trạng thái hiển thi trong onUpdateView(), sẽ dễ dàng quản lý và tăng tính chịu lỗi cao.
 
-Hỗ trợ gửi tập trung các trạng thái hiển thi trong onUpdateView(), sẽ dễ dàng quản lý và tăng tính chịu lỗi cao.
-
-Auto Reduce Coding Style with Incoming Data Flows Handler.
+## Auto Reduce Coding Style with Incoming Data Flows Handler.
 Khi một Command được gửi tới X9 Component (với Auto Reduce Coding Style), data flow sẽ chạy theo thứ tự các bước xử lý:
 Kiểm tra xem nhãn của data có phải nhãn được cho phép cập nhật vào x9 Component hay không.  Liệt kê trong hàm allowCommandTypes().
 Cập nhật State Data.
@@ -97,44 +95,45 @@ Khi toàn bộ các X9 Component được cập nhật State Hoàn tất. Thực
 Phân loại Private Command và Public Command. Quyết định có cập nhật vào View hay không ?. Tại thời điểm này, State Data mới đã được cập nhật.
 Kết thúc một chu kỳ xử lý Incoming Data Flows.
 
-CASE STUDY FOR DEVELOPER
-
-Cấu trúc folder mặc định (thư mục assets)
+## ## Cấu trúc folder mặc định (thư mục assets)
 
 resource
-common
-font
-audio
-[component]
-*.png
-*.prefab
-[mini_game]
-font
-audio
-[component]
-*.png
-*.prefab
+* common
+* * font
+* * audio
+* * [component]
+* * * *.png
+* * *.prefab
+* [mini_game]
+* * font
+* * audio
+* * [component]
+* * * *.png
+* * *.prefab
 scene
-[project_name]
-HomeScene.fire
-welcome.fire
+* [project_name]
+* * HomeScene.fire
+* welcome.fire
 scripts
-app
-setting.js
-[project_name]
-HomeScene.js
-welcome
-WelcomeScene.js
+* app
+* * setting.js
+* [project_name]
+* * HomeScene.js
+* welcome
+* * WelcomeScene.js
 module
-ui
-[component]
-[feature_module]
-[mini_game_module]
+* ui
+* [component]
+* [feature_module]
+* [mini_game_module]
 			
 Ý tưởng chung của project folder mặc định là hướng vào component và module.
 Về mặt ‘triết học’ còn đảm bảo tính chung, tính riêng và kế thừa.
 Ví dụ: 
-Trong thư mục resources:
-common là thư mục được coi là module chung, Chứa các thư mục component với các asset default sẽ được dùng lại trong toàn bộ ứng dụng và kể cả các mini game.
+`Trong thư mục resources:`
+`common là thư mục được coi là module chung, Chứa các thư mục component với các asset default sẽ được dùng lại trong toàn bộ ứng dụng và kể cả các mini game.`
+
 [mini_game] các thư mục đồng cấp với common thường là thư mục của các minigame hoặc ứng dụng nhỏ bên trong app. Chúng chứa các component riêng với các asset chỉ sử dụng riêng cho component của minigame đó. Trong các  script và prefab, có thể được kế thừa, sử dụng lại assets  từ các component trong thư mục common và ở các thư mục component khác cùng cấp.
 Việc phân rõ ràng theo hướng component và module sẽ đảm bảo thuận tiện cho việc tối ưu assets khi sử dụng load bundler của cocos creator. Tránh phình to dự án sau mỗi lần bổ sung tính năng và thay giao diện game.
+
+***
