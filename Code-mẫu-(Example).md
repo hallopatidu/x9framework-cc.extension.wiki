@@ -55,14 +55,14 @@ Hàm use sử dụng cùng lúc cho các tình huống:
 
 
 ```
-properties:{
+    properties:{
         popup:{
             type: cc.Prefab,
             default: null,
         }
     },
 
-onLoad () {
+    onLoad () {
         this._super();
         
         this.use("Comp3");
@@ -75,12 +75,16 @@ onLoad () {
         this.popupComp = this.use("PopupComp", this.popupNode);
 
     },    
+
+    onUpdateState(){        
+        cc.log( '[Update State Data] ' + this.constructor.name);        
+    },
 ````
 Khi chạy, các x9 component sẽ nhận data theo thứ tự sử dụng của hàm use(...);
 > console log:
 ````
-[Update State Data] Comp3::OK
-[Update State Data] Comp1::OK
-[Update State Data] Comp2::OK
-[Update State Data] PopupComp::OK
+[Update State Data] Comp3
+[Update State Data] Comp1
+[Update State Data] Comp2
+[Update State Data] PopupComp
 ````
