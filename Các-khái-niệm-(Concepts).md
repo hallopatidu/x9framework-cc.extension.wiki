@@ -121,6 +121,7 @@ scripts
 * * HomeScene.js
 * welcome
 * * WelcomeScene.js
+
 module
 * ui
 * [component]
@@ -133,7 +134,7 @@ Ví dụ:
 `Trong thư mục resources:`
 `common là thư mục được coi là module chung, Chứa các thư mục component với các asset default sẽ được dùng lại trong toàn bộ ứng dụng và kể cả các mini game.`
 
-[mini_game] các thư mục đồng cấp với common thường là thư mục của các minigame hoặc ứng dụng nhỏ bên trong app. Chúng chứa các component riêng với các asset chỉ sử dụng riêng cho component của minigame đó. Trong các  script và prefab, có thể được kế thừa, sử dụng lại assets  từ các component trong thư mục common và ở các thư mục component khác cùng cấp.
+`[mini_game] các thư mục đồng cấp với common thường là thư mục của các minigame hoặc ứng dụng nhỏ bên trong app. Chúng chứa các component riêng với các asset chỉ sử dụng riêng cho component của minigame đó. Trong các  script và prefab, có thể được kế thừa, sử dụng lại assets  từ các component trong thư mục common và ở các thư mục component khác cùng cấp.`
 Việc phân rõ ràng theo hướng component và module sẽ đảm bảo thuận tiện cho việc tối ưu assets khi sử dụng load bundler của cocos creator. Tránh phình to dự án sau mỗi lần bổ sung tính năng và thay giao diện game.
 
-***
+
