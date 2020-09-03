@@ -52,7 +52,7 @@ Override hàm onLoad mặc định của Cocos Creator hoặc sử dụng hàm s
 * Hàm use chỉ tìm kiếm các component trong cùng node. Riêng với node được tạo từ prefab sẽ tìm kiếm toàn bộ node trong prefab.
 
 onLoad () {
-        this._super();
+> this._super();
         // khai bao cac thuoc tinh
         // this.applyStateDeepComparing(true) // Set true khi muôn chặn toàn bộ các data giống nhau gửi đến component.
         this.use('Comp3');
