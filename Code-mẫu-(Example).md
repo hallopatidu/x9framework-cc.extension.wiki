@@ -53,17 +53,32 @@ Override hàm onLoad mặc định của Cocos Creator hoặc sử dụng hàm s
 
 
 ```
+properties:{
+        popup:{
+            type: cc.Prefab,
+            default: null,
+        }
+    },
+
 onLoad () {
         this._super();
-        // khai bao cac thuoc tinh
-        // this.applyStateDeepComparing(true) // Set true khi muôn chặn toàn bộ các data giống nhau gửi đến component.
+        
         this.use("Comp3");
         this.use("Comp1");
-        this.comp2 = this.use("Comp2");  // Có thể đặt tham chiếu, xong nhớ set this.comp2 = null khi destroy hoặc onDestroy
-        // var newNode = cc.instantiate(this.popup);
-   
+        this.comp2 = this.use("Comp2");
+        // Có thể đặt tham chiếu, xong nhớ set this.comp2 = null khi destroy hoặc onDestroy
+
+        // Lấy component bên trong một prefab được tham chiếu trong cocos creator.
         this.popupNode = cc.instantiate(this.popup);
         this.popupComp = this.use("PopupComp", this.popupNode);
 
     },    
+````
+Khi chạy, các x9 component sẽ nhận data theo thứ tự sử dụng của hàm use(...);
+> console log:
+````
+[Update State Data] Comp3::OK
+[Update State Data] Comp1::OK
+[Update State Data] Comp2::OK
+[Update State Data] PopupComp::OK
 ````
