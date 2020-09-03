@@ -39,7 +39,9 @@ cc.Class({
 
 });
 ````
-Tham chiếu tới các X9 Components
+
+## Tham chiếu tới các X9 Components
+
 Override hàm onLoad mặc định của Cocos Creator hoặc sử dụng hàm start(). 
 * Hàm use sử dụng cùng lúc cho các tình huống 
 * Sử dụng để tạo ra các X9 Command hoặc X9 Component
