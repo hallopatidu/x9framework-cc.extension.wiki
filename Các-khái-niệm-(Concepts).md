@@ -110,10 +110,12 @@ resource
 * * [component]
 * * * *.png
 * * *.prefab
+
 scene
 * [project_name]
 * * HomeScene.fire
 * welcome.fire
+
 scripts
 * app
 * * setting.js
@@ -122,11 +124,11 @@ scripts
 * welcome
 * * WelcomeScene.js
 
-module
-* ui
-* [component]
-* [feature_module]
-* [mini_game_module]
+* module
+* * ui
+* * [component]
+* * [feature_module]
+* * [mini_game_module]
 			
 Ý tưởng chung của project folder mặc định là hướng vào component và module.
 Về mặt ‘triết học’ còn đảm bảo tính chung, tính riêng và kế thừa.
