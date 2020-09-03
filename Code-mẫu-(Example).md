@@ -13,9 +13,9 @@ Chỉ cs dữ liệu có gán nhãn được liệt kê trong mảng mới đi t
 Cập nhật trạng thái các giao diện. Thường là lấy dữ liệu từ State Data qua hàm this.getState() cập nhật tương ứng vào từng field vào hiển thị trên view. Hoặc có thể dùng this.getStateType() trả về nhãn hiện thời của data vừa nhận được để cập nhật từng phần trong giao diện thay vì cập nhật toàn bộ.
 
 
-`const X9Component = require("X9Com");
-
-cc.Class({
+`
+    const X9Component = require("X9Com");
+    cc.Class({
     extends: X9Component,
 
     properties:{
