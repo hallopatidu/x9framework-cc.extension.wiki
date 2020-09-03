@@ -13,7 +13,7 @@ Chỉ cs dữ liệu có gán nhãn được liệt kê trong mảng mới đi t
 Cập nhật trạng thái các giao diện. Thường là lấy dữ liệu từ State Data qua hàm this.getState() cập nhật tương ứng vào từng field vào hiển thị trên view. Hoặc có thể dùng this.getStateType() trả về nhãn hiện thời của data vừa nhận được để cập nhật từng phần trong giao diện thay vì cập nhật toàn bộ.
 
 
-***
+````
 const X9Component = require('X9Com');
 
 cc.Class({
@@ -38,7 +38,7 @@ cc.Class({
     }
 
 });
-
+````
 Tham chiếu tới các X9 Components
 Override hàm onLoad mặc định của Cocos Creator hoặc sử dụng hàm start(). 
 * Hàm use sử dụng cùng lúc cho các tình huống 
@@ -51,16 +51,19 @@ Override hàm onLoad mặc định của Cocos Creator hoặc sử dụng hàm s
 * Các lần sử dụng use(...) sau sẽ nhanh hơn vì được cached.
 * Hàm use chỉ tìm kiếm các component trong cùng node. Riêng với node được tạo từ prefab sẽ tìm kiếm toàn bộ node trong prefab.
 
-`onLoad () {`
-        `this._super();`
-        `// khai bao cac thuoc tinh`
-        `// Có thể đặt tham chiếu, xong nhớ set "this.comp2 = null" khi destroy hoặc onDestroy`
-        `// this.applyStateDeepComparing(true) // Set true khi muôn chặn toàn bộ các data giống nhau gửi đến component.`
-        `this.use("Comp3");`
-        `this.use("Comp1");`
-        `this.comp2 = this.use("Comp2");          // var newNode = cc.instantiate(this.popup);`
-        
-        `// Sử dụng với prefab`
-        `this.popupNode = cc.instantiate(this.popup);`
-        `this.popupComp = this.use("PopupComp", this.popupNode);`
-`},  `
+
+```
+onLoad () {
+        this._super();
+        // khai bao cac thuoc tinh
+        // this.applyStateDeepComparing(true) // Set true khi muôn chặn toàn bộ các data giống nhau gửi đến component.
+        this.use("Comp3");
+        this.use("Comp1");
+        this.comp2 = this.use("Comp2");  // Có thể đặt tham chiếu, xong nhớ set this.comp2 = null khi destroy hoặc onDestroy
+        // var newNode = cc.instantiate(this.popup);
+   
+        this.popupNode = cc.instantiate(this.popup);
+        this.popupComp = this.use("PopupComp", this.popupNode);
+
+    },    
+````
