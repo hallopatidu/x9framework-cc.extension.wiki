@@ -4,6 +4,7 @@ overide 2 method : allowCommandTypes() và onUpdateView()
 Kéo thả component vừa tạo vào node trong cocos creator editor.
 
 Trong đó:
+
 **allowCommandTypes()**:  
 Trả về một mảng String các nhãn của dữ liệu được gửi đi qua this.cmd(data, lable).
 Chỉ cs dữ liệu có gán nhãn được liệt kê trong mảng mới đi tiếp để xử lý sang onUpdateView.
