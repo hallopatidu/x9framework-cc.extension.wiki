@@ -88,3 +88,18 @@ Khi chạy, các x9 component sẽ nhận data theo thứ tự sử dụng của
 [Update State Data] Comp2
 [Update State Data] PopupComp
 ````
+
+## Cập nhật view (onUpdateView) lần lượt.
+Mỗi khi nhận được command gửi data về, mỗi X9 component đều sẽ thực hiện việc update state data trước khi update view.
+Do đó các view sẽ cập nhật đúng theo thứ tự cập nhật state data phần trên.
+Để có thể xử lý tình huống khi muốn chờ lần lượt các x9 component thực hiện hiệu ứng xong mới tới các x9 component khác, framewwork có hỗ trợ hàm squence. Cú pháp:
+sequence(type, ...x9CompNames); ví dụ:
+````
+x9Comopent.sequence(HomeCommand.CLICK_BUTTON, 'Comp2', 'Comp1', 'Comp3');
+````
+
+
+
+
+
+
