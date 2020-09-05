@@ -92,13 +92,58 @@ Khi chạy, các x9 component sẽ nhận data theo thứ tự sử dụng của
 ## Cập nhật view (onUpdateView) lần lượt.
 Mỗi khi nhận được command gửi data về, mỗi X9 component đều sẽ thực hiện việc update state data trước khi update view.
 Do đó các view sẽ cập nhật đúng theo thứ tự cập nhật state data phần trên.
-Để có thể xử lý tình huống khi muốn chờ lần lượt các x9 component thực hiện hiệu ứng xong mới tới các x9 component khác, framewwork có hỗ trợ hàm squence. Cú pháp:
-sequence(type, ...x9CompNames); ví dụ:
+Để có thể xử lý tình huống khi muốn chờ lần lượt các x9 component thực hiện hiệu ứng xong mới tới các x9 component khác, framewwork có hỗ trợ hàm squence. 
+Cú pháp: sequence(type, ...x9CompNames). Tròn đó, type là nhãn dữ liệu gửi tới hay còn gọi là tên command gửi tới. từ tham số thứ 2 trở đi là liệt kê theo thứ tự các x9 components.
+ví dụ:
 ````
 x9Comopent.sequence(HomeCommand.CLICK_BUTTON, 'Comp2', 'Comp1', 'Comp3');
 ````
+Chi tiết hơn
+````
+    onLoad () {
+        this._super();
+        
+        this.use("Comp3");
+        this.use("Comp1");
+        // Có thể đặt tham chiếu, xong nhớ set this.comp2 = null khi destroy hoặc onDestroy
+        this.comp2 = this.use("Comp2");
+        
+        // Sap xep thu tu update view. Luu y: data luon cap nhat xong het moi den view.
+        // Trong trường hợp này onUpdateView của HomeScene sẽ gọi trước sau đó đến onUpdateView của Comp2 -> Comp1 -> Comp3
+        this.sequence(HomeCommand.CLICK_BUTTON, 'Comp2', 'Comp1', 'Comp3');
+        
+        // Lấy component bên trong một prefab được tham chiếu trong cocos creator.
+        this.popupNode = cc.instantiate(this.popup);
+        this.popupComp = this.use("PopupComp", this.popupNode);
+
+    },   
 
 
+    onUpdateState(){        
+        cc.log( '[Update State Data] ' + this.constructor.name + '::' + this.getState().msg);
+        
+    },
+
+    onUpdateView(done){
+        switch(this.getStateType()){
+            case HomeCommand.CLICK_BUTTON:
+                cc.log( '<Update View> ' + this.constructor.name + '::' + this.getState().msg);
+                if(done){
+                    cc.log('wait 2 seconds...')
+                    this.scheduleOnce(done,2);
+                }
+                break;
+        
+            default:
+                // luôn gọi done để tiếp tục các task khác trong trường hợp sử dụng squence
+                if(done){
+                    done();
+                }
+                break;
+        }
+        
+    }
+````
 
 
 
