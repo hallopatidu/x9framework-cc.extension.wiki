@@ -27,7 +27,7 @@ Nếu hàm use(...) được sử dụng trong một component đã đăng ký, 
 Khi một X9 Component B được đăng ký (sử dụng hàm use(...) ) trong script của một X9 Component A, thì dữ liệu của component B sẽ được ưu tiên cập nhật trước khi dữ liệu đến với component A. Khi đó, A hoàn toàn có thể truy xuất lấy dữ liệu mới nhất từ B để hoàn thiện dữ liệu của A. Nếu có B, C, D, E được đăng ký cùng lúc trong A, thì thứ tự cập nhật dữ liệu của B,C,D,E  sẽ theo thứ tự khai báo sử dụng hàm use(B), use(C), use(D), use(E). Trường hợp, trong C tiếp tục sử dụng use(D), use(E) thứ tự cập nhật mới sẽ là: B, D, E, C.
 
 ## Auto Matching Data Flows
-Các X9 Component, X9 Command được kéo thả vào node sẽ tự động tìm kiếm ngược dòng lên phía root node trong Node Tree, để đăng ký vào luồng Private Data Flow gần nhất. Nếu không tìm thấy Private Data Flow nào, X9 Component sẽ tự động được gắn vào Global Data Flow
+Các X9 Component, X9 Command được kéo thả vào node sẽ tự động tìm kiếm ngược dòng lên phía root node trong Node Tree, để đăng ký vào luồng Private Data Flow gần nhất. Nếu không tìm thấy Private Data Flow nào, X9 Component sẽ tự động được gắn vào **Global Data Flow**.
 
 ## Component’s State Data 
 Mỗi X9 Component được thiết kế theo hướng Statement. Có nghĩa là mỗi X9 Component đều có một dạng dữ liệu lưu trữ dưới dạng các key-vaue liên quan đến việc điều khiển hiển thị. Gọi là State Data.
@@ -42,10 +42,10 @@ Vấn đề này giải quyết bài toàn đồng bộ dữ liệu của x9 com
 
 ## Component ‘s Incoming Data Flows Handler (Core Architect)
 Khi một Command được gửi tới Store (đại diện là ReduceStore) sẽ có các khâu cho phép developer can thiệp để tùy chỉnh trạng thái của component như sau:
-* reduce:  handler mọi command phát ra từ Dispatcher. Developer sẽ override reduce để quyết định command nào sẽ đi tiếp làm thay đổi trạng thái component bằng cách tạo ra một State Data mới return sang các khâu tiếp theo.
-* areEqual:  so sánh State Data cũ với State Data được trả về từ reduce. Nếu trùng nhau trả về true (không đi tiếp), khác nhau trả về false (có sự thay đổi cần đi tiếp để cập nhật trạng thái mới). Developer sẽ overrdie areEqual để quyết định phương pháp so sách các State Data tùy biến theo ý đồ. Mặc định là so sánh tham chiếu thông thường giữa hai Object trong JS.
-* onChange:  sau khi xác định có sự thay đổi, khâu này sẽ được gọi cuối cùng để thực thi cập nhật các thay đổi vào giao diện hoặc vào dũ liệu. Developer override onChange để thực hiện các cập nhật từ State Data sang các Data dạng khác hoặc trực tiếp vào giao diện.
-Các khâu handler này khi sang X9 Framework sẽ được tùy biến tùy theo nhu cầu vận hành của từng ứng dụng. Mỗi sự tùy biến này gọi là các Coding Style Feature.
+* **reduce**:  handler mọi command phát ra từ Dispatcher. Developer sẽ override reduce để quyết định command nào sẽ đi tiếp làm thay đổi trạng thái component bằng cách tạo ra một State Data mới return sang các khâu tiếp theo.
+* **areEqual**:  so sánh State Data cũ với State Data được trả về từ reduce. Nếu trùng nhau trả về true (không đi tiếp), khác nhau trả về false (có sự thay đổi cần đi tiếp để cập nhật trạng thái mới). Developer sẽ overrdie areEqual để quyết định phương pháp so sách các State Data tùy biến theo ý đồ. Mặc định là so sánh tham chiếu thông thường giữa hai Object trong JS.
+* **onChange**:  sau khi xác định có sự thay đổi, khâu này sẽ được gọi cuối cùng để thực thi cập nhật các thay đổi vào giao diện hoặc vào dũ liệu. Developer override onChange để thực hiện các cập nhật từ State Data sang các Data dạng khác hoặc trực tiếp vào giao diện.
+Các khâu handler này khi sang X9 Framework sẽ được tùy biến tùy theo nhu cầu vận hành của từng ứng dụng. Mỗi sự tùy biến này gọi là các **Coding Style Feature**.
 
 ## Coding Style (Advanced Feature)
 Trên nền của Component ‘s Incoming Data Flows Handler, để phù hợp với thói quen của từng Developer, X9 Project Framework cho phép code thêm các Class dạng Coding Style hỗ trợ các function tương ứng với thói quen sử dụng của Developer. Coding Style Class can thiệp trực tiếp tới Incoming Data Flows Handler tạo ra hoặc chỉnh sửa thành cách hiểu về luồng mới trên nền của luồng cũ. Các function có thể ghi đè toàn bộ hoặc một phần các function từ bộ Core. Luồng mặc định của X9 Framework là sử dụng Auto Reduce Coding Style. Khai báo sử dụng bằng thuộc tính mixins của cc.Class.
