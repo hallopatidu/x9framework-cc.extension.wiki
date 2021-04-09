@@ -42,9 +42,9 @@ Vấn đề này giải quyết bài toàn đồng bộ dữ liệu của x9 com
 
 ## Component ‘s Incoming Data Flows Handler (Core Architect)
 Khi một Command được gửi tới Store (đại diện là ReduceStore) sẽ có các khâu cho phép developer can thiệp để tùy chỉnh trạng thái của component như sau:
-reduce:  handler mọi command phát ra từ Dispatcher. Developer sẽ override reduce để quyết định command nào sẽ đi tiếp làm thay đổi trạng thái component bằng cách tạo ra một State Data mới return sang các khâu tiếp theo.
-areEqual:  so sánh State Data cũ với State Data được trả về từ reduce. Nếu trùng nhau trả về true (không đi tiếp), khác nhau trả về false (có sự thay đổi cần đi tiếp để cập nhật trạng thái mới). Developer sẽ overrdie areEqual để quyết định phương pháp so sách các State Data tùy biến theo ý đồ. Mặc định là so sánh tham chiếu thông thường giữa hai Object trong JS.
-onChange:  sau khi xác định có sự thay đổi, khâu này sẽ được gọi cuối cùng để thực thi cập nhật các thay đổi vào giao diện hoặc vào dũ liệu. Developer override onChange để thực hiện các cập nhật từ State Data sang các Data dạng khác hoặc trực tiếp vào giao diện.
+* reduce:  handler mọi command phát ra từ Dispatcher. Developer sẽ override reduce để quyết định command nào sẽ đi tiếp làm thay đổi trạng thái component bằng cách tạo ra một State Data mới return sang các khâu tiếp theo.
+* areEqual:  so sánh State Data cũ với State Data được trả về từ reduce. Nếu trùng nhau trả về true (không đi tiếp), khác nhau trả về false (có sự thay đổi cần đi tiếp để cập nhật trạng thái mới). Developer sẽ overrdie areEqual để quyết định phương pháp so sách các State Data tùy biến theo ý đồ. Mặc định là so sánh tham chiếu thông thường giữa hai Object trong JS.
+* onChange:  sau khi xác định có sự thay đổi, khâu này sẽ được gọi cuối cùng để thực thi cập nhật các thay đổi vào giao diện hoặc vào dũ liệu. Developer override onChange để thực hiện các cập nhật từ State Data sang các Data dạng khác hoặc trực tiếp vào giao diện.
 Các khâu handler này khi sang X9 Framework sẽ được tùy biến tùy theo nhu cầu vận hành của từng ứng dụng. Mỗi sự tùy biến này gọi là các Coding Style Feature.
 
 ## Coding Style (Advanced Feature)
