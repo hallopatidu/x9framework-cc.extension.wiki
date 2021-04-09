@@ -55,14 +55,14 @@ Feature Plugins là các Class định nghĩa bổ sung thêm khả năng cho c�
 
 ## ## X9 Component và X9 Command
 Bản chất X9 Component và X9 Command được tạo ra từ việc kế thừa một cc.Component.
-X9 Component bổ sung thêm các tính năng phục vụ cho các tính năng:
-Tự động phân luồng component trong Auto Matching Data Flows. 
-Tham chiếu hoặc tạo mới component gắn vào data flows trong Register to Data Flows.
-Tự động sắp xếp thứ tự ưu tiên cập nhật dữ liệu Component 's Data Priority.
-X9 Command sử dụng nguyên trạng tính năng Command từ Core tuy nhiên bổ sung thêm khả năng có thể tương tác với Multi Data Flows. Cụ thể ở đây là 1 hoặc cả 2 luồng : Private Data Flow và Global Data Flow. Cụ thể là tính năng quản lý nhiều instance của Dispatcher.
+X9 Component bổ sung thêm các đoạn code thực hiện các yêu cầu nghiệp vụ của các tính năng bên trên:
+* Tự động phân luồng component trong **Auto Matching Data Flows**. 
+* Tham chiếu hoặc tạo mới component gắn vào data flows trong **Register to Data Flows**.
+* Tự động sắp xếp thứ tự ưu tiên cập nhật dữ liệu **Component 's Data Priority**.
+* X9 Command sử dụng nguyên trạng tính năng Command từ Core tuy nhiên bổ sung thêm khả năng có thể tương tác với Multi Data Flows. Cụ thể ở đây là 1 hoặc cả 2 luồng : **Private Data Flow** và **Global Data Flow**. Cụ thể là tính năng quản lý nhiều instance của Dispatcher.
 
 ## Create new component styles by mix-in feature entities
-X9 Project  Framework hỗ trợ khả tạo ra các Component dạng mới hỗ trợ nhiều khả năng hơn bằng cách tích hợp các Coding Style, Feature Plugins trong thuộc tính mixin của cc.Class. 
+X9 Project  Framework hỗ trợ khả tạo ra các Component dạng mới hỗ trợ nhiều khả năng hơn bằng cách tích hợp các **Coding Style**, **Feature Plugins** trong thuộc tính mixin của cc.Class. 
 Ví dụ:
 X9 Component là cc.Component có thêm: 
 Chức năng ReduceStore trong Core.
